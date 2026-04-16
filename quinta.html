@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alquiler de Quinta - Tu Espacio Perfecto</title>
+    <link rel="stylesheet" href="quinta.css">
+    
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo">🏡 Quinta Las Magnolias</div>
+            <nav>
+                <ul>
+                    <li><a href="#amenities">Amenidades</a></li>
+                    <li><a href="#gallery">Galería</a></li>
+                    <li><a href="#contact">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Tu Quinta de Ensueño</h1>
+            <p>En la vía que conecta Guayllabamba con El Quinche, a pocos kilómetros de Quito, se levanta La Quinta Magnolia, un lugar que no nació de la casualidad, sino de un sueño familiar profundamente ligado al descanso, al júbilo y a la presencia de Dios.  </p>
+            <button class="cta-button" onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})">Reservar Ahora</button>
+        </div>
+    </section>
+
+    <!-- Amenities Section -->
+    <section id="amenities" class="amenities">
+        <h2 class="section-title">Nuestras Amenidades</h2>
+        <div class="amenities-grid">
+          
+            <div class="amenity-card">
+                <div class="amenity-icon">🖼️</div>
+                <h3>Pérgola</h3>
+                <p>- pérgola, salones y jardines, preparados para celebraciones familiares</p>
+            <div class="amenity-card">
+                <div class="amenity-icon">🌲🥾</div>
+                <h3>Senderos</h3>
+                <p>senderos naturales que inviten a caminar</p>
+            </div>
+            
+            <div class="amenity-card">
+                <div class="amenity-icon">🏠</div>
+                <h3>Cabaña</h3>
+                <p>1 cabañas con todas las comodidades</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery">
+        <h2 class="section-title">Galería</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="foto1.jpeg" alt="cabaña por adentro" width="500PX" height="425PX">
+            </div>
+            <div class="gallery-item">
+                <img src="foto2.jpeg" alt="Jardín" width="500px" height="425px">
+            </div>
+           
+            <div class="gallery-item">
+                <img src="foto4.jpeg" alt="Cabaña" width="500px" height="425px">
+            </div>
+            <div class="gallery-item">
+                <img src="foto5.jpeg" alt="Comedor" width="500px" height="425px">
+            </div>
+        </div>
+    </section>
+
+</section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <h2 class="section-title">Contáctanos</h2>
+        <div class="contact-container">
+            <form onsubmit="handleSubmit(event)" > 
+                <div class="form-group">
+                    <label for="name">Nombre</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Teléfono</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+                <div class="form-group">
+                    <label for="date">Fecha de Evento</label>
+                    <input type="date" id="date" name="date" required>
+                </div>
+                <div class="form-group">
+                    <label for="guests">Número de Personas</label>
+                    <input type="number" id="guests" name="guests" min="1" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">Mensaje</label>
+                    <textarea id="message" name="message" required></textarea>
+                </div>
+                <button type="submit" class="submit-button">Enviar Solicitud</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Quinta Las Magnolias. Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="https://unpkg.com/@emailjs/browser@3/dist/index.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('DOM cargado, inicializando EmailJS...');
+            setTimeout(function() {
+                if (typeof emailjs !== 'undefined') {
+                    emailjs.init("SS4trSuGcGdN_-5Sz");
+                    console.log('EmailJS inicializado correctamente');
+                } else {
+                    console.log('EmailJS no disponible');
+                }
+            }, 500);
+        });
+    </script>
+    <script src="quinta.js"></script>
+</body>
+</html>
